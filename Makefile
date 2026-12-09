@@ -15,7 +15,6 @@ NAME := libft.a
 SRCDIR := src
 BINDIR := build
 INCDIR := include
-TESTDIR := tests
 
 SRC :=
 vpath %.c $(SRCDIR)
@@ -115,11 +114,9 @@ $(BINDIR):
 clean:
 	$(RM) $(OBJ)
 	$(RM) -r $(BINDIR)
-	$(MAKE) -C $(TESTDIR) $(MAKECMDGOALS)
 
 fclean: clean
 	$(RM) $(NAME)
-	$(MAKE) -C $(TESTDIR) $(MAKECMDGOALS)
 
 re:
 	$(MAKE) fclean
@@ -127,6 +124,3 @@ re:
 
 debug: fclean
 	DEBUG=1 $(MAKE) all
-
-test: $(NAME)
-	$(MAKE) -C $(TESTDIR) $(MAKECMDGOALS)
