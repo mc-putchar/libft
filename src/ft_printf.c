@@ -19,7 +19,7 @@
 
 int			ft_vprintf(int fd, const char *format, va_list ap);
 static int	print_substr(const char *str, int start, int end, int fd);
-static int	print_formatted(const char *fmt, int *i, va_list ap, int fd);
+static int	print_formatted(const char *fmt, int *i, va_list *ap, int fd);
 
 int	ft_printf(const char *format, ...)
 {
@@ -60,7 +60,7 @@ int	ft_vprintf(int fd, const char *format, va_list ap)
 			if (j == -1)
 				return (-1);
 			ret += j;
-			j = print_formatted(format, &i, ap, fd);
+			j = print_formatted(format, &i, &ap, fd);
 			if (j == -1)
 				return (-1);
 			ret += j;
@@ -92,7 +92,7 @@ int	print_substr(const char *str, int start, int end, int fd)
 	return (ret);
 }
 
-int	print_formatted(const char *fmt, int *i, va_list ap, int fd)
+int	print_formatted(const char *fmt, int *i, va_list *ap, int fd)
 {
 	static t_converter const	converter[8] = {char_con, int_con, int_con, \
 		uint_con, hex_con, uhex_con, str_con, ptr_con};
@@ -106,16 +106,16 @@ int	print_formatted(const char *fmt, int *i, va_list ap, int fd)
 	if (format.specifier == SPEC_PERC)
 		return (write(fd, &"%", 1));
 	if (format.specifier > 6)
-		format.u_arg.p = va_arg(ap, void *);
+		format.u_arg.p = va_arg(*ap, void *);
 	else if (format.specifier > 3)
-		format.u_arg.ui = va_arg(ap, unsigned int);
+		format.u_arg.ui = va_arg(*ap, unsigned int);
 	else
-		format.u_arg.i = va_arg(ap, int);
+		format.u_arg.i = va_arg(*ap, int);
 	format.out = converter[format.specifier - 1](&format);
 	if (!format.out)
 		return (-1);
 	if (format.specifier > 1 && apply_flags(&format))
-		return (-1);
+		return (free(format.out), -1);
 	ret = write(fd, format.out, format.len);
 	free(format.out);
 	return (ret);

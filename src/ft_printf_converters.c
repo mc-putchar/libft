@@ -76,7 +76,7 @@ char	*uint_con(t_format *fmt)
 	char	*tmp;
 	int		i;
 
-	tmp = ft_uitoa(fmt->u_arg.i);
+	tmp = ft_uitoa(fmt->u_arg.ui);
 	if (!tmp)
 		return (NULL);
 	if (!fmt->precision && tmp[0] == '0')
