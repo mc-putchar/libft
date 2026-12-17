@@ -98,7 +98,7 @@ ARFLAGS := src
 MKDIR := mkdir -p
 RM := rm -f
 
-.PHONY: all clean fclean re debug test
+.PHONY: all clean fclean re debug
 
 all: $(NAME)
 
