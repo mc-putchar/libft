@@ -45,31 +45,31 @@ int	ft_dprintf(int fd, const char *format, ...)
 
 int	ft_vprintf(int fd, const char *format, va_list ap)
 {
+	va_list	ap_;
 	int		ret;
 	int		i;
 	int		j;
 
+	va_copy(ap_, ap);
 	ret = 0;
 	i = -1;
 	j = 0;
 	while (format[++i])
 	{
-		if (format[i] == '%')
-		{
-			j = print_substr(format, j, i, fd);
-			if (j == -1)
-				return (-1);
-			ret += j;
-			j = print_formatted(format, &i, &ap, fd);
-			if (j == -1)
-				return (-1);
-			ret += j;
-			j = i + 1;
-		}
+		if (format[i] != '%')
+			continue ;
+		j = print_substr(format, j, i, fd);
+		if (j == -1)
+			return (-1);
+		ret += j;
+		j = print_formatted(format, &i, &ap_, fd);
+		if (j == -1)
+			return (-1);
+		ret += j;
+		j = i + 1;
 	}
-	if (i > j)
-		ret += print_substr(format, j, i, fd);
-	return (ret);
+	ret += print_substr(format, j, i, fd);
+	return (va_end(ap_), ret);
 }
 
 int	print_substr(const char *str, int start, int end, int fd)
